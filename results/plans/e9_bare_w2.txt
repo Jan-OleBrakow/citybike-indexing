@@ -1,9 +1,0 @@
--- E9: W2 login: rider by e-mail - design 'bare'
-SELECT rider_id, full_name, membership FROM rider WHERE email = 'ea90622fa6e2.424242@example.com';
-
-Seq Scan on rider  (cost=0.00..24845.00 rows=1 width=23) (actual rows=1.00 loops=1)
-  Filter: (email = 'ea90622fa6e2.424242@example.com'::text)
-  Rows Removed by Filter: 999999
-  Buffers: shared hit=12345
-Planning Time: 0.037 ms
-Execution Time: 26.432 ms

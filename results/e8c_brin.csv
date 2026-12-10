@@ -1,6 +1,0 @@
-index,build_s,index_kb,query,optimizer_plan,blocks,ms,forced_index_plan,forced_blocks,forced_ms
-B+-tree (started_at),1.22,219376,one day,Index Scan,6950,1.328,Index Scan,6950,1.339
-BRIN (started_at),0.26,56,one day,Bitmap Heap Scan,390,1.27,Bitmap Heap Scan,390,1.301
-"BRIN (started_at), 16 blocks per range",0.26,360,one day,Bitmap Heap Scan,298,1.512,Bitmap Heap Scan,298,1.443
-B+-tree (start_station_id),1.61,67920,station 100,Bitmap Heap Scan,21116,9.232,Bitmap Heap Scan,21116,7.427
-BRIN (start_station_id),0.25,48,station 100,Bitmap Heap Scan,163950,411.604,Bitmap Heap Scan,163950,403.937

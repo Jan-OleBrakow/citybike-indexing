@@ -1,9 +1,0 @@
--- E1: the same point query through the B+-tree
-SELECT * FROM scale_10000000 WHERE id = 5000000;
-
-Index Scan using scale_10000000_id on scale_10000000  (cost=0.43..8.45 rows=1 width=73) (actual rows=1.00 loops=1)
-  Index Cond: (id = 5000000)
-  Index Searches: 1
-  Buffers: shared hit=4
-Planning Time: 0.024 ms
-Execution Time: 0.010 ms

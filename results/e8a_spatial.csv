@@ -1,6 +1,0 @@
-index,build_s,index_mb,rows_in_box,box_plan,box_blocks,box_ms,box_rows_removed_by_filter,knn_plan,knn_blocks,knn_ms
-no index,0.0,0.0,730,Seq Scan,163945,364.812,9999270,Seq Scan + top-N sort,163945,756.529
-"B+-tree on (x, y)",2.2,300.4,730,Bitmap Heap Scan,1007,1.362,0,Seq Scan + top-N sort,163945,766.941
-GiST (R-tree),9.5,635.0,730,Bitmap Heap Scan,747,0.325,0,Index Scan,17,0.063
-SP-GiST quadtree,20.0,432.5,730,Bitmap Heap Scan,763,0.355,0,Index Scan,16,0.026
-SP-GiST k-d tree,20.0,503.8,730,Bitmap Heap Scan,761,0.329,0,Index Scan,27,0.069

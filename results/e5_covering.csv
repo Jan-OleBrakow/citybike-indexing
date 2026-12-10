@@ -1,7 +1,0 @@
-variant,definition,index_mb,leaf_pages,internal_pages,build_s,query,matching_rows,plan,blocks,ms,heap_fetches
-plain,"(start_station_id, started_at)",300.8,38315,190,2.6,Q1 one month,959,Bitmap Heap Scan,897,0.331,0
-plain,"(start_station_id, started_at)",300.8,38315,190,2.6,Q2 two years,22503,Bitmap Heap Scan,21183,7.679,0
-include,"(start_station_id, started_at) INCLUDE (price_cents)",386.8,49262,246,2.9,Q1 one month,959,Index Only Scan,9,0.063,0
-include,"(start_station_id, started_at) INCLUDE (price_cents)",386.8,49262,246,2.9,Q2 two years,22503,Index Only Scan,121,0.891,0
-key3,"(start_station_id, started_at, price_cents)",386.8,49262,246,3.2,Q1 one month,959,Index Only Scan,9,0.057,0
-key3,"(start_station_id, started_at, price_cents)",386.8,49262,246,3.2,Q2 two years,22503,Index Only Scan,121,0.881,0

@@ -1,2 +1,0 @@
-matplotlib>=3.9
-markdown>=3.6

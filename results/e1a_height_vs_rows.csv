@@ -1,6 +1,0 @@
-rows,heap_blocks,seqscan_ms,seqscan_blocks,index_mb,levels,textbook_height_bound,leaf_pages,internal_pages,entries_per_leaf,leaf_density_pct,lookup_blocks,lookup_ms_single,lookup_blocks_avg,lookup_us_avg,plan
-1000,14,0.041,14,0.0,2,2,3,1,333.3,81.94,3,0.012,3.0,0.51,Index Scan
-10000,134,0.192,134,0.2,2,2,28,1,357.1,87.86,3,0.011,3.0,0.56,Index Scan
-100000,1344,1.857,1344,2.2,2,3,274,1,365.0,89.78,3,0.012,3.0,0.68,Index Scan
-1000000,13376,21.958,13376,21.4,3,3,2733,11,365.9,90.01,4,0.011,4.0,0.95,Index Scan
-10000000,133376,358.782,133376,214.2,3,4,27323,98,366.0,90.04,4,0.011,4.0,0.91,Index Scan

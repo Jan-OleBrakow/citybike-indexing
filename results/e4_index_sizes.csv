@@ -1,8 +1,0 @@
-index,definition,mb,leaf_pages,levels,build_s
-e4_s,trip (start_station_id),66.3,8446,3,1.8
-e4_t,trip (started_at),214.2,27323,3,1.5
-e4_s,trip (start_station_id),66.3,8446,3,1.7
-e4_t,trip (started_at),214.2,27323,3,1.5
-e4_st,"trip (start_station_id, started_at)",300.8,38315,3,2.7
-e4_ts,"trip (started_at, start_station_id)",300.4,38315,3,1.8
-e4_rt,"trip (rider_id, started_at)",300.8,38315,3,2.3
