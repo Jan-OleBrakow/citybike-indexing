@@ -1,0 +1,8 @@
+index,method,size_kb,definition
+rider_email_key,btree,48592,CREATE UNIQUE INDEX rider_email_key ON public.rider USING btree (email)
+rider_pkey,btree,21960,CREATE UNIQUE INDEX rider_pkey ON public.rider USING btree (rider_id)
+trip_open_issues,btree,2208,"CREATE INDEX trip_open_issues ON public.trip USING btree (started_at) WHERE (status = ANY (ARRAY['disputed'::text, 'lost'::text]))"
+trip_pkey,btree,219376,CREATE UNIQUE INDEX trip_pkey ON public.trip USING btree (trip_id)
+trip_rider_time,btree,308008,"CREATE INDEX trip_rider_time ON public.trip USING btree (rider_id, started_at)"
+trip_station_time,btree,396072,"CREATE INDEX trip_station_time ON public.trip USING btree (start_station_id, started_at) INCLUDE (price_cents)"
+trip_time_brin,brin,56,CREATE INDEX trip_time_brin ON public.trip USING brin (started_at)

@@ -1,0 +1,7 @@
+key,column,method,build_s,index_mb,btree_levels,btree_leaf_pages,hash_bucket_pages,hash_overflow_pages,hash_free_percent
+"unique bigint, 10^7 rows",e6_t.trip_id,btree,1.3,214.2,3,27323,,,
+"unique bigint, 10^7 rows",e6_t.trip_id,hash,7.5,256.0,,,32768,0,25.1
+"integer, ~13 rows per value (skewed), 10^7 rows",e6_t.rider_id,btree,1.6,88.5,3,11284,,,
+"integer, ~13 rows per value (skewed), 10^7 rows",e6_t.rider_id,hash,7.7,273.6,,,32768,2252,29.9
+"unique 30-char string, 10^6 rows",rider.email,btree,0.5,47.5,3,6025,,,
+"unique 30-char string, 10^6 rows",rider.email,hash,0.5,32.0,,,3584,512,40.1

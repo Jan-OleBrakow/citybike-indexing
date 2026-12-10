@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 *.pyc
-results/
+results/*
+!results/*.csv
 report/
 exam_prep.md

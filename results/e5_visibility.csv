@@ -1,0 +1,4 @@
+state,plan,blocks,ms,heap_fetches
+after VACUUM,Index Only Scan,9,0.061,0
+after a rolled-back UPDATE of the same rows,Index Only Scan,911,0.182,959
+after VACUUM again (18 ms),Index Only Scan,19,0.06,1

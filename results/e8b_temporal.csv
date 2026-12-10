@@ -1,0 +1,6 @@
+index,build_s,index_mb,matching_rows,plan,blocks,ms,optimizer_estimated_rows
+no index,0.0,0.0,139,Seq Scan,163945,319.368,2114650
+B+-tree (started_at),1.2,214.2,139,Index Scan,1528042,322.641,2098227
+"B+-tree (started_at, ended_at)",1.5,300.4,139,Bitmap Heap Scan,11633,27.05,2099719
+B+-tree (started_at) + bounded rewrite,1.2,214.2,139,Index Scan,1158,0.197,1459
+GiST on the interval (during),17.6,663.1,139,Bitmap Heap Scan,24,0.084,151
