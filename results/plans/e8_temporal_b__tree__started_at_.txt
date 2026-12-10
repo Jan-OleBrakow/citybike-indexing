@@ -1,0 +1,13 @@
+-- E8B: B+-tree (started_at)
+SELECT count(*), sum(price_cents) FROM trip WHERE started_at <= '2025-06-10 08:30:00+00' AND ended_at > '2025-06-10 08:30:00+00';
+
+Aggregate  (cost=152380.95..152380.96 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=1528042
+  ->  Index Scan using e8_tm on trip  (cost=0.43..141889.82 rows=2098227 width=4) (actual rows=139.00 loops=1)
+        Index Cond: (started_at <= '2025-06-10 08:30:00+00'::timestamp with time zone)
+        Filter: (ended_at > '2025-06-10 08:30:00+00'::timestamp with time zone)
+        Rows Removed by Filter: 3032066
+        Index Searches: 1
+        Buffers: shared hit=1528042
+Planning Time: 0.094 ms
+Execution Time: 318.897 ms

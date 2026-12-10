@@ -1,0 +1,15 @@
+-- E8A: box query, SP-GiST quadtree
+SELECT count(*), sum(price_cents) FROM trip WHERE start_pos <@ box '((12.64121757824992,55.65477829776884),(12.642217578249921,55.65537829776885))';
+
+Aggregate  (cost=32213.13..32213.14 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=763
+  ->  Bitmap Heap Scan on trip  (cost=301.92..32163.13 rows=10000 width=4) (actual rows=730.00 loops=1)
+        Recheck Cond: (start_pos <@ '(12.642217578249921,55.65537829776885),(12.64121757824992,55.65477829776884)'::box)
+        Heap Blocks: exact=729
+        Buffers: shared hit=763
+        ->  Bitmap Index Scan on e8_sp  (cost=0.00..299.42 rows=10000 width=0) (actual rows=730.00 loops=1)
+              Index Cond: (start_pos <@ '(12.642217578249921,55.65537829776885),(12.64121757824992,55.65477829776884)'::box)
+              Index Searches: 1
+              Buffers: shared hit=34
+Planning Time: 0.035 ms
+Execution Time: 0.337 ms

@@ -1,0 +1,11 @@
+-- E4: QA with index set: no index
+SELECT count(*), sum(price_cents) FROM trip WHERE start_station_id = 100 AND started_at >= '2025-06-02 00:00+00' AND started_at < '2025-06-09 00:00+00';
+
+Aggregate  (cost=338931.52..338931.53 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=163930
+  ->  Seq Scan on trip  (cost=0.00..338930.44 rows=216 width=4) (actual rows=198.00 loops=1)
+        Filter: ((started_at >= '2025-06-02 00:00:00+00'::timestamp with time zone) AND (started_at < '2025-06-09 00:00:00+00'::timestamp with time zone) AND (start_station_id = 100))
+        Rows Removed by Filter: 9999802
+        Buffers: shared hit=163930
+Planning Time: 0.060 ms
+Execution Time: 324.816 ms

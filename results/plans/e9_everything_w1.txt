@@ -1,0 +1,11 @@
+-- E9: W1 rider: last 20 trips - design 'everything'
+SELECT trip_id, started_at, ended_at, distance_m, price_cents FROM trip WHERE rider_id = 4242 ORDER BY started_at DESC LIMIT 20;
+
+Limit  (cost=0.43..60.68 rows=14 width=32) (actual rows=20.00 loops=1)
+  Buffers: shared hit=23
+  ->  Index Scan Backward using ev_rider_time on trip  (cost=0.43..60.68 rows=14 width=32) (actual rows=20.00 loops=1)
+        Index Cond: (rider_id = 4242)
+        Index Searches: 1
+        Buffers: shared hit=23
+Planning Time: 0.036 ms
+Execution Time: 0.020 ms

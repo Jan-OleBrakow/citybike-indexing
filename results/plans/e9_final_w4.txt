@@ -1,0 +1,11 @@
+-- E9: W4 support: open issues, 7 days - design 'final'
+SELECT trip_id, rider_id, bike_id, started_at, status FROM trip WHERE status IN ('disputed', 'lost') AND started_at >= timestamptz '2026-11-01 00:00:00+00' - interval '7 days' ORDER BY started_at;
+
+Index Scan using trip_open_issues on trip  (cost=0.29..46.29 rows=914 width=33) (actual rows=952.00 loops=1)
+  Index Cond: (started_at >= ('2026-11-01 00:00:00+00'::timestamp with time zone - '7 days'::interval))
+  Index Searches: 1
+  Buffers: shared hit=762
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.050 ms
+Execution Time: 0.165 ms

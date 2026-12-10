@@ -1,0 +1,11 @@
+-- E6: range query with only a hash index on email
+SELECT count(*) FROM rider WHERE email >= 'abc' AND email < 'abd';
+
+Aggregate  (cost=27345.05..27345.06 rows=1 width=8) (actual rows=1.00 loops=1)
+  Buffers: shared hit=12345
+  ->  Seq Scan on rider  (cost=0.00..27345.00 rows=19 width=0) (actual rows=245.00 loops=1)
+        Filter: ((email >= 'abc'::text) AND (email < 'abd'::text))
+        Rows Removed by Filter: 999755
+        Buffers: shared hit=12345
+Planning Time: 0.067 ms
+Execution Time: 44.641 ms

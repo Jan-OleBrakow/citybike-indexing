@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:18.3
+    container_name: citybike-db
+    environment:
+      POSTGRES_USER: citybike
+      POSTGRES_PASSWORD: citybike
+      POSTGRES_DB: citybike
+      CITYBIKE_TRIPS: ${CITYBIKE_TRIPS:-10000000}
+    command: >
+      postgres
+      -c shared_buffers=2GB
+      -c work_mem=64MB
+      -c maintenance_work_mem=1GB
+      -c max_wal_size=8GB
+      -c checkpoint_timeout=30min
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - citybike-data:/var/lib/postgresql
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_populate.sql:/docker-entrypoint-initdb.d/02_populate.sql:ro
+      - ./sql/03_final_indexes.sql:/docker-entrypoint-initdb.d/03_final_indexes.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U citybike -d citybike"]
+      interval: 5s
+      timeout: 3s
+      retries: 240
+
+volumes:
+  citybike-data:

@@ -1,0 +1,13 @@
+-- E9: W6 live map: trips in progress - design 'everything'
+SELECT trip_id, bike_id, start_station_id, started_at FROM trip WHERE during @> timestamptz '2026-10-31 17:30:00+00';
+
+Bitmap Heap Scan on trip  (cost=19.22..1420.72 rows=362 width=24) (actual rows=144.00 loops=1)
+  Recheck Cond: (during @> '2026-10-31 17:30:00+00'::timestamp with time zone)
+  Heap Blocks: exact=12
+  Buffers: shared hit=21
+  ->  Bitmap Index Scan on ev_during  (cost=0.00..19.13 rows=362 width=0) (actual rows=144.00 loops=1)
+        Index Cond: (during @> '2026-10-31 17:30:00+00'::timestamp with time zone)
+        Index Searches: 1
+        Buffers: shared hit=9
+Planning Time: 0.067 ms
+Execution Time: 0.135 ms

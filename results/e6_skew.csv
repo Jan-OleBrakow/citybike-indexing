@@ -1,0 +1,13 @@
+rows,column,method,build_s,index_mb,hash_bucket_pages,hash_overflow_pages,hash_free_percent,blocks_for_status_lost
+50000,status,btree,0.016,0.4,,,,55
+50000,status,hash,0.18,3.0,256,122,67.5,54
+50000,trip_id,hash,0.022,2.0,256,0,52.1,
+100000,status,btree,0.029,0.7,,,,98
+100000,status,hash,0.7,5.9,512,245,67.6,97
+100000,trip_id,hash,0.046,4.0,512,0,52.1,
+200000,status,btree,0.042,1.4,,,,180
+200000,status,hash,2.722,9.8,768,490,61.0,178
+200000,trip_id,hash,0.095,6.4,768,52,40.2,
+400000,status,btree,0.08,2.7,,,,339
+400000,status,hash,11.09,19.7,1536,980,61.0,337
+400000,trip_id,hash,0.184,12.8,1536,98,39.9,

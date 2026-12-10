@@ -1,0 +1,16 @@
+-- E8C: B+-tree (start_station_id), station 100
+-- session settings: SET enable_seqscan = off;
+SELECT count(*), sum(price_cents) FROM trip WHERE start_station_id = 100;
+
+Aggregate  (cost=41829.82..41829.83 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=21116
+  ->  Bitmap Heap Scan on trip  (cost=154.63..41761.31 rows=13702 width=4) (actual rows=22503.00 loops=1)
+        Recheck Cond: (start_station_id = 100)
+        Heap Blocks: exact=21094
+        Buffers: shared hit=21116
+        ->  Bitmap Index Scan on e8_br  (cost=0.00..151.20 rows=13702 width=0) (actual rows=22503.00 loops=1)
+              Index Cond: (start_station_id = 100)
+              Index Searches: 1
+              Buffers: shared hit=22
+Planning Time: 0.049 ms
+Execution Time: 9.446 ms

@@ -1,0 +1,9 @@
+indexes,last_index_added,seconds,rows_per_second,wal_mb,slowdown_vs_no_index
+0,(no index),0.41,1205240,76.6,1.0
+1,B+-tree (trip_id) unique,0.91,550825,163.7,2.19
+2,"B+-tree (rider_id, started_at)",1.85,269562,279.1,4.47
+3,"B+-tree (start_station_id, started_at)",2.89,173222,394.6,6.96
+4,B+-tree (bike_id),3.4,147087,445.8,8.19
+5,B+-tree (distance_m),3.96,126245,496.9,9.55
+6,GiST (start_pos),6.65,75137,659.3,16.04
+7,GiST (during),11.2,44644,804.1,27.0

@@ -1,0 +1,10 @@
+operation,index,index_used,plan_or_message,blocks,ms
+point  email = c,btree,yes,Index Scan,8,0.024
+range  'abc' <= email < 'abd',btree,yes,Index Only Scan,6,0.032
+order  ORDER BY email LIMIT 10,btree,yes,Index Only Scan,4,0.011
+min    min(email),btree,yes,Index Only Scan,4,0.016
+point  email = c,hash,yes,Index Scan,6,0.017
+range  'abc' <= email < 'abd',hash,no,Seq Scan,12345,43.614
+order  ORDER BY email LIMIT 10,hash,no,Seq Scan,12345,52.527
+min    min(email),hash,no,Seq Scan,12345,46.415
+CREATE UNIQUE INDEX ... USING hash,hash,no,"ERROR:  access method ""hash"" does not support unique indexes",,

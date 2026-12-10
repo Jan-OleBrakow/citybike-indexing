@@ -1,0 +1,17 @@
+-- E4: QB with index set: (station, time)
+SELECT count(*), sum(price_cents) FROM trip WHERE start_station_id <= 50 AND started_at >= '2025-06-10 08:00+00' AND started_at < '2025-06-10 09:00+00';
+
+Aggregate  (cost=1587.26..1587.27 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=163
+  ->  Bitmap Heap Scan on trip  (cost=707.21..1586.14 rows=225 width=4) (actual rows=171.00 loops=1)
+        Recheck Cond: ((start_station_id <= 50) AND (started_at >= '2025-06-10 08:00:00+00'::timestamp with time zone) AND (started_at < '2025-06-10 09:00:00+00'::timestamp with time zone))
+        Heap Blocks: exact=10
+        Buffers: shared hit=163
+        ->  Bitmap Index Scan on e4_st  (cost=0.00..707.15 rows=225 width=0) (actual rows=171.00 loops=1)
+              Index Cond: ((start_station_id <= 50) AND (started_at >= '2025-06-10 08:00:00+00'::timestamp with time zone) AND (started_at < '2025-06-10 09:00:00+00'::timestamp with time zone))
+              Index Searches: 51
+              Buffers: shared hit=153
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.042 ms
+Execution Time: 0.078 ms

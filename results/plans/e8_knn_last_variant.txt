@@ -1,0 +1,11 @@
+-- E8A: 10 nearest neighbours through the k-d tree
+SELECT trip_id FROM trip ORDER BY start_pos <-> point '(12.64171757824992,55.655078297768846)' LIMIT 10;
+
+Limit  (cost=0.42..1.53 rows=10 width=16) (actual rows=10.00 loops=1)
+  Buffers: shared hit=27
+  ->  Index Scan using e8_sp on trip  (cost=0.42..1113715.12 rows=9998935 width=16) (actual rows=10.00 loops=1)
+        Order By: (start_pos <-> '(12.64171757824992,55.655078297768846)'::point)
+        Index Searches: 1
+        Buffers: shared hit=27
+Planning Time: 0.027 ms
+Execution Time: 0.035 ms

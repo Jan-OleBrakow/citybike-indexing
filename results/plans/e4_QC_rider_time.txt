@@ -1,0 +1,11 @@
+-- E4: QC with index set: (rider, time)
+SELECT count(*), sum(price_cents) FROM trip WHERE started_at >= '2025-06-10 08:00+00' AND started_at < '2025-06-10 09:00+00';
+
+Aggregate  (cost=256736.16..256736.17 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=38845
+  ->  Index Scan using e4_rt on trip  (cost=0.43..256732.75 rows=681 width=4) (actual rows=569.00 loops=1)
+        Index Cond: ((started_at >= '2025-06-10 08:00:00+00'::timestamp with time zone) AND (started_at < '2025-06-10 09:00:00+00'::timestamp with time zone))
+        Index Searches: 12
+        Buffers: shared hit=38845
+Planning Time: 0.062 ms
+Execution Time: 141.842 ms

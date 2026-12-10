@@ -1,0 +1,11 @@
+-- E3: all trips from station 100, table trip_by_station (station order + 2% inserts)
+SELECT count(*), sum(price_cents) FROM trip_by_station WHERE start_station_id = 100;
+
+Aggregate  (cost=4704.81..4704.82 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=838
+  ->  Index Scan using e3_tbs_station on trip_by_station  (cost=0.43..4635.77 rows=13808 width=4) (actual rows=22980.00 loops=1)
+        Index Cond: (start_station_id = 100)
+        Index Searches: 1
+        Buffers: shared hit=838
+Planning Time: 0.041 ms
+Execution Time: 1.542 ms

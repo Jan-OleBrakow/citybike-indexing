@@ -1,0 +1,15 @@
+-- E8B: B+-tree (started_at, ended_at)
+SELECT count(*), sum(price_cents) FROM trip WHERE started_at <= '2025-06-10 08:30:00+00' AND ended_at > '2025-06-10 08:30:00+00';
+
+Aggregate  (cost=282588.61..282588.62 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=11633
+  ->  Bitmap Heap Scan on trip  (cost=76649.23..272090.02 rows=2099719 width=4) (actual rows=139.00 loops=1)
+        Recheck Cond: ((started_at <= '2025-06-10 08:30:00+00'::timestamp with time zone) AND (ended_at > '2025-06-10 08:30:00+00'::timestamp with time zone))
+        Heap Blocks: exact=13
+        Buffers: shared hit=11633
+        ->  Bitmap Index Scan on e8_tm  (cost=0.00..76124.30 rows=2099719 width=0) (actual rows=139.00 loops=1)
+              Index Cond: ((started_at <= '2025-06-10 08:30:00+00'::timestamp with time zone) AND (ended_at > '2025-06-10 08:30:00+00'::timestamp with time zone))
+              Index Searches: 1
+              Buffers: shared hit=11620
+Planning Time: 0.058 ms
+Execution Time: 28.670 ms

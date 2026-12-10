@@ -1,0 +1,15 @@
+-- E8B: GiST on the interval (during)
+SELECT count(*), sum(price_cents) FROM trip WHERE during @> timestamptz '2025-06-10 08:30:00+00';
+
+Aggregate  (cost=602.48..602.49 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=24
+  ->  Bitmap Heap Scan on trip  (cost=9.59..601.73 rows=151 width=4) (actual rows=139.00 loops=1)
+        Recheck Cond: (during @> '2025-06-10 08:30:00+00'::timestamp with time zone)
+        Heap Blocks: exact=13
+        Buffers: shared hit=24
+        ->  Bitmap Index Scan on e8_tm  (cost=0.00..9.55 rows=151 width=0) (actual rows=139.00 loops=1)
+              Index Cond: (during @> '2025-06-10 08:30:00+00'::timestamp with time zone)
+              Index Searches: 1
+              Buffers: shared hit=11
+Planning Time: 0.029 ms
+Execution Time: 0.075 ms

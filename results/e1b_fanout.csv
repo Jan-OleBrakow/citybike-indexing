@@ -1,0 +1,4 @@
+key,index_mb,levels,leaf_pages,internal_pages,entries_per_leaf,children_per_inner_node,lookup_blocks,plan
+bigint (8 bytes),21.4,3,2733,11,365.9,249.4,4,Index Scan
+random string (192 bytes),238.6,5,29412,1134,34.0,26.9,6,Index Scan
+string with 160-byte shared prefix (192 bytes),238.6,5,29412,1134,34.0,26.9,6,Index Scan

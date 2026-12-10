@@ -1,0 +1,18 @@
+-- E9: W7 analyst: one week, any attributes - design 'final'
+SELECT count(*), avg(distance_m), avg(ended_at - started_at) FROM trip WHERE started_at >= '2026-09-07 00:00+00' AND started_at < '2026-09-14 00:00+00';
+
+Aggregate  (cost=148092.29..148092.30 rows=1 width=56) (actual rows=1.00 loops=1)
+  Buffers: shared hit=1670
+  ->  Bitmap Heap Scan on trip  (cost=51.17..147180.73 rows=91156 width=20) (actual rows=95895.00 loops=1)
+        Recheck Cond: ((started_at >= '2026-09-07 00:00:00+00'::timestamp with time zone) AND (started_at < '2026-09-14 00:00:00+00'::timestamp with time zone))
+        Rows Removed by Index Recheck: 5612
+        Heap Blocks: lossy=1664
+        Buffers: shared hit=1670
+        ->  Bitmap Index Scan on trip_time_brin  (cost=0.00..28.38 rows=93674 width=0) (actual rows=16640.00 loops=1)
+              Index Cond: ((started_at >= '2026-09-07 00:00:00+00'::timestamp with time zone) AND (started_at < '2026-09-14 00:00:00+00'::timestamp with time zone))
+              Index Searches: 1
+              Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.069 ms
+Execution Time: 8.174 ms

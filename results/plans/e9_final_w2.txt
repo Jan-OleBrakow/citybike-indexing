@@ -1,0 +1,9 @@
+-- E9: W2 login: rider by e-mail - design 'final'
+SELECT rider_id, full_name, membership FROM rider WHERE email = 'ea90622fa6e2.424242@example.com';
+
+Index Scan using rider_email_key on rider  (cost=0.42..8.44 rows=1 width=23) (actual rows=1.00 loops=1)
+  Index Cond: (email = 'ea90622fa6e2.424242@example.com'::text)
+  Index Searches: 1
+  Buffers: shared hit=4
+Planning Time: 0.021 ms
+Execution Time: 0.012 ms

@@ -1,0 +1,6 @@
+strategy,seconds,wal_mb,index_mb,leaf_pages,leaf_fill_pct,levels
+"index first, rows inserted in random key order",2.53,284.9,59.7,7616,64.67,3
+"index first, rows inserted in ascending key order",1.71,264.2,42.9,5465,90.03,3
+"index first, rows inserted in descending key order",2.27,292.1,77.0,9804,50.29,3
+"load first, then CREATE INDEX (bottom-up build)",0.81,176.6,42.9,5465,90.03,3
+"load sorted, then CREATE INDEX",1.11,176.5,42.9,5465,90.03,3

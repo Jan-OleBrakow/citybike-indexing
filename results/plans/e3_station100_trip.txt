@@ -1,0 +1,15 @@
+-- E3: all trips from station 100, table trip (file in time order)
+SELECT count(*), sum(price_cents) FROM trip WHERE start_station_id = 100;
+
+Aggregate  (cost=41540.00..41540.01 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=21116
+  ->  Bitmap Heap Scan on trip  (cost=153.74..41472.06 rows=13588 width=4) (actual rows=22503.00 loops=1)
+        Recheck Cond: (start_station_id = 100)
+        Heap Blocks: exact=21094
+        Buffers: shared hit=21116
+        ->  Bitmap Index Scan on e3_trip_station  (cost=0.00..150.34 rows=13588 width=0) (actual rows=22503.00 loops=1)
+              Index Cond: (start_station_id = 100)
+              Index Searches: 1
+              Buffers: shared hit=22
+Planning Time: 0.052 ms
+Execution Time: 9.501 ms

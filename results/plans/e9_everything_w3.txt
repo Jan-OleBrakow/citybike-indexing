@@ -1,0 +1,17 @@
+-- E9: W3 station board: 30 days, per day - design 'everything'
+SELECT date_trunc('day', started_at) AS day, count(*), sum(price_cents) FROM trip WHERE start_station_id = 100 AND started_at >= timestamptz '2026-11-01 00:00:00+00' - interval '30 days' GROUP BY 1 ORDER BY 1;
+
+GroupAggregate  (cost=55.55..68.40 rows=571 width=24) (actual rows=30.00 loops=1)
+  Group Key: (date_trunc('day'::text, started_at))
+  Buffers: shared hit=11
+  ->  Sort  (cost=55.55..56.98 rows=571 width=12) (actual rows=962.00 loops=1)
+        Sort Key: (date_trunc('day'::text, started_at))
+        Sort Method: quicksort  Memory: 55kB
+        Buffers: shared hit=11
+        ->  Index Only Scan using ev_station_time on trip  (cost=0.56..29.41 rows=571 width=12) (actual rows=962.00 loops=1)
+              Index Cond: ((start_station_id = 100) AND (started_at >= ('2026-11-01 00:00:00+00'::timestamp with time zone - '30 days'::interval)))
+              Heap Fetches: 0
+              Index Searches: 1
+              Buffers: shared hit=11
+Planning Time: 0.059 ms
+Execution Time: 0.174 ms

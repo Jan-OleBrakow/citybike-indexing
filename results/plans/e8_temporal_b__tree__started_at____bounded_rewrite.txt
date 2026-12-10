@@ -1,0 +1,13 @@
+-- E8B: B+-tree (started_at) + bounded rewrite
+SELECT count(*), sum(price_cents) FROM trip WHERE started_at <= '2025-06-10 08:30:00+00' AND ended_at > '2025-06-10 08:30:00+00' AND started_at > timestamptz '2025-06-10 08:30:00+00' - interval '04:00:00';
+
+Aggregate  (cost=116.87..116.88 rows=1 width=16) (actual rows=1.00 loops=1)
+  Buffers: shared hit=1158
+  ->  Index Scan using e8_tm on trip  (cost=0.44..109.58 rows=1459 width=4) (actual rows=139.00 loops=1)
+        Index Cond: ((started_at <= '2025-06-10 08:30:00+00'::timestamp with time zone) AND (started_at > ('2025-06-10 08:30:00+00'::timestamp with time zone - '04:00:00'::interval)))
+        Filter: (ended_at > '2025-06-10 08:30:00+00'::timestamp with time zone)
+        Rows Removed by Filter: 2145
+        Index Searches: 1
+        Buffers: shared hit=1158
+Planning Time: 0.034 ms
+Execution Time: 0.194 ms
