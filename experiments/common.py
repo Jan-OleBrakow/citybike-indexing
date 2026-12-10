@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import csv
 import io
 import json
@@ -7,7 +5,6 @@ import os
 import re
 import statistics
 import subprocess
-import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -62,11 +59,9 @@ def timed_wal(sql: str, settings: str = "") -> tuple[float, float]:
 @dataclass
 class Measurement:
     ms: float
-    ms_min: float
     blocks: int
     rows: int
     est_cost: float
-    est_rows: int
     nodes: list[str] = field(default_factory=list)
     indexes: list[str] = field(default_factory=list)
     heap_fetches: int = 0
@@ -107,9 +102,9 @@ def explain(query: str, settings: str = "", runs: int = RUNS) -> Measurement:
     times = [p["Execution Time"] for p in plans]
     root = plans[-1]["Plan"]
     m = Measurement(
-        ms=statistics.median(times), ms_min=min(times),
+        ms=statistics.median(times),
         blocks=root.get("Shared Hit Blocks", 0) + root.get("Shared Read Blocks", 0),
-        rows=int(root["Actual Rows"]), est_cost=root["Total Cost"], est_rows=int(root["Plan Rows"]),
+        rows=int(root["Actual Rows"]), est_cost=root["Total Cost"],
         plan=plans[-1],
     )
     _walk(root, m)
@@ -169,8 +164,3 @@ def log(msg: str) -> None:
 
 def banner(title: str) -> None:
     log("\n" + "=" * 78 + f"\n{title}\n" + "=" * 78)
-
-
-if __name__ == "__main__":
-    print(scalar("SELECT version()"))
-    sys.exit(0)
